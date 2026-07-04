@@ -1,10 +1,12 @@
 import Link from 'next/link'
+import { createSeoMetadata } from '@/lib/seo'
 import { Bed, CalendarRange, Users2, CreditCard, Sparkles, Star, ArrowRight } from 'lucide-react'
 
-export const metadata = {
+export const metadata = createSeoMetadata({
   title: 'Logiciel de Gestion Hôtelière & Réservations',
   description: 'Logiciel sur mesure pour hôtels et riads au Maroc. Suivi des chambres, grille graphique des réservations, facturation simplifiée et rapports d’occupation.',
-}
+  path: '/hotel',
+})
 
 export default function HotelPage() {
   const hotelFeatures = [

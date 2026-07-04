@@ -3,6 +3,7 @@ import { Geist, Geist_Mono } from "next/font/google";
 import Navbar from "@/components/navbar";
 import Footer from "@/components/footer";
 import WhatsappBubble from "@/components/whatsapp-bubble";
+import { CANONICAL_SITE_URL } from "@/lib/seo";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -52,10 +53,7 @@ export const metadata: Metadata = {
     "Modbus TCP dashboard",
     "industrial data acquisition"
   ],
-  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000"),
-  alternates: {
-    canonical: "/",
-  },
+  metadataBase: new URL(CANONICAL_SITE_URL),
   openGraph: {
     title: "DigitalService | Ingénierie & Solutions Digitales Premium",
     description: "Je transforme vos problèmes métiers en applications simples, professionnelles et rentables.",

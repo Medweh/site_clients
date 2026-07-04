@@ -1,10 +1,12 @@
 import ServiceCard from '@/components/service-card'
+import { createSeoMetadata } from '@/lib/seo'
 import * as LucideIcons from 'lucide-react'
 
-export const metadata = {
+export const metadata = createSeoMetadata({
   title: 'Services & Solutions Digitales',
   description: 'Découvrez mes services de développement d’applications web, Android, PC et solutions industrielles sur-mesure pour PME, industries et professionnels de la santé.',
-}
+  path: '/services',
+})
 
 export default function ServicesPage() {
   const serviceCategories = [

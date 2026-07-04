@@ -1,25 +1,11 @@
 import { MetadataRoute } from 'next'
+import { CANONICAL_SITE_URL, PUBLIC_ROUTES } from '@/lib/seo'
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://digitalservice.ma'
-  
-  const routes = [
-    '',
-    '/services',
-    '/solutions-industrielles',
-    '/gmao',
-    '/iot',
-    '/cabinet-medical',
-    '/hotel',
-    '/realisations',
-    '/about',
-    '/contact',
-  ]
-  
-  return routes.map((route) => ({
-    url: `${baseUrl}${route}`,
+  return PUBLIC_ROUTES.map((route) => ({
+    url: `${CANONICAL_SITE_URL}${route === '/' ? '' : route}`,
     lastModified: new Date(),
     changeFrequency: 'monthly' as const,
-    priority: route === '' ? 1 : 0.8,
+    priority: route === '/' ? 1 : 0.8,
   }))
 }

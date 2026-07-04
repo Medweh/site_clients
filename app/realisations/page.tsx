@@ -1,10 +1,12 @@
 import Link from 'next/link'
+import { createSeoMetadata } from '@/lib/seo'
 import { CheckCircle2, FileDown, Eye, HelpCircle, ArrowRight, BookOpen, Factory, Calendar, GraduationCap, Laptop } from 'lucide-react'
 
-export const metadata = {
+export const metadata = createSeoMetadata({
   title: 'Mes Réalisations & Cas d’Usage Industriels',
   description: 'Explorez mes projets réels et prototypes d’ingénierie et de développement : Suivi Pédagogique BTS, GMAO Pro, Supervision Modbus Relais F650 (Poste PSF), et Training Monitor (Sport/IoT).',
-}
+  path: '/realisations',
+})
 
 export default function RealisationsPage() {
   return (

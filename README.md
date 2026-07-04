@@ -30,6 +30,7 @@ Créez un fichier `.env.local` à la racine (ou utilisez celui généré automat
 NEXT_PUBLIC_SUPABASE_URL=https://votre-projet.supabase.co
 NEXT_PUBLIC_SUPABASE_ANON_KEY=votre-anon-key-publique
 NEXT_PUBLIC_SITE_URL=http://localhost:3000
+NEXT_PUBLIC_CANONICAL_SITE_URL=https://www.digitalservice.ma
 NEXT_PUBLIC_WHATSAPP_NUMBER=212600000000
 ```
 > [!IMPORTANT]
@@ -81,6 +82,7 @@ Ajoutez les variables d'environnement suivantes dans votre dashboard projet Verc
 - `NEXT_PUBLIC_SUPABASE_URL`
 - `NEXT_PUBLIC_SUPABASE_ANON_KEY`
 - `NEXT_PUBLIC_SITE_URL` (URL de production de votre site Vercel, ex: `https://mon-site.vercel.app`)
+- `NEXT_PUBLIC_CANONICAL_SITE_URL` (URL publique officielle pour le SEO, ex: `https://www.digitalservice.ma`)
 - `NEXT_PUBLIC_WHATSAPP_NUMBER`
 
 ---

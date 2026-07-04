@@ -1,10 +1,12 @@
 import ContactForm from '@/components/contact-form'
+import { createSeoMetadata } from '@/lib/seo'
 import { Mail, Clock, MessageSquareText, ShieldCheck } from 'lucide-react'
 
-export const metadata = {
+export const metadata = createSeoMetadata({
   title: 'Demander un Devis ou un Cahier des Charges',
   description: 'Prenez contact avec DigitalService pour évaluer le budget de votre projet d’application web, Android, PC ou de supervision industrielle.',
-}
+  path: '/contact',
+})
 
 export default function ContactPage() {
   // WhatsApp Link Config

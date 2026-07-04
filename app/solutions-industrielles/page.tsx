@@ -1,10 +1,12 @@
 import Link from 'next/link'
+import { createSeoMetadata } from '@/lib/seo'
 import { Cpu, Terminal, Network, ShieldCheck, Zap, AlertTriangle, ArrowRight, Activity, Database } from 'lucide-react'
 
-export const metadata = {
+export const metadata = createSeoMetadata({
   title: 'Supervision & Solutions Industrielles sur Mesure',
   description: 'Ingénierie de supervision industrielle au Maroc. Interfaçage Modbus TCP, acquisition capteurs, dashboards de contrôle locaux et alertes automatiques.',
-}
+  path: '/solutions-industrielles',
+})
 
 export default function SolutionsIndustriellesPage() {
   const technicalPillars = [

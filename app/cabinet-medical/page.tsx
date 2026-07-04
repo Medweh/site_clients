@@ -1,10 +1,12 @@
 import Link from 'next/link'
+import { createSeoMetadata } from '@/lib/seo'
 import { HeartPulse, Calendar, Users, MessageSquareText, Shield, Sparkles, ArrowRight } from 'lucide-react'
 
-export const metadata = {
+export const metadata = createSeoMetadata({
   title: 'Gestion de Cabinet Médical & Agenda Patients',
   description: 'Application sur mesure pour cabinets médicaux au Maroc. Planification des rendez-vous, dossier patient informatisé, rôles médecin/secrétaire et rappels WhatsApp.',
-}
+  path: '/cabinet-medical',
+})
 
 export default function CabinetMedicalPage() {
   const medicalFeatures = [

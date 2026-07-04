@@ -1,10 +1,12 @@
 import Link from 'next/link'
+import { createSeoMetadata } from '@/lib/seo'
 import { Settings, CheckSquare, Wrench, BarChart3, AlertTriangle, Smartphone, ShieldCheck, ArrowRight, FileDown } from 'lucide-react'
 
-export const metadata = {
+export const metadata = createSeoMetadata({
   title: 'Maintenance 4.0 & Solution GMAO sur Mesure',
   description: 'Logiciel GMAO et Maintenance 4.0 personnalisé au Maroc. Suivi d’équipements, interventions correctives, planning préventif, stocks de rechange et KPIs MTBF/MTTR.',
-}
+  path: '/gmao',
+})
 
 export default function GMAOPage() {
   const gmaoFeatures = [

@@ -1,10 +1,12 @@
 import Link from 'next/link'
+import { createSeoMetadata } from '@/lib/seo'
 import { ShieldCheck, Cpu, Code, CheckCircle2, ArrowRight, Lightbulb, Users, BarChart3 } from 'lucide-react'
 
-export const metadata = {
-  title: 'À Propos | DigitalService',
+export const metadata = createSeoMetadata({
+  title: 'À Propos',
   description: 'Découvrez DigitalService, cabinet spécialisé dans la conception d’applications métiers, le développement de sites web sur mesure et l’intégration de solutions de supervision industrielle pour les PME au Maroc.',
-}
+  path: '/about',
+})
 
 export default function AboutPage() {
   const experiences = [

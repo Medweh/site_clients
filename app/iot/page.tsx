@@ -1,10 +1,12 @@
 import Link from 'next/link'
+import { createSeoMetadata } from '@/lib/seo'
 import { Cpu, Wifi, Activity, Sparkles, ArrowRight, Laptop, HelpCircle } from 'lucide-react'
 
-export const metadata = {
+export const metadata = createSeoMetadata({
   title: 'Ingénierie IoT & Sport Connecté',
   description: 'Solutions IoT sur mesure au Maroc. Acquisition de capteurs physiologiques, protocoles BLE/ANT+, algorithmes d’estimation de puissance et passerelles microcontrôleurs (ESP32).',
-}
+  path: '/iot',
+})
 
 export default function IotPage() {
   const iotFeatures = [
