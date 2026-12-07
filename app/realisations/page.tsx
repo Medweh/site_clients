@@ -4,7 +4,7 @@ import { CheckCircle2, FileDown, Eye, HelpCircle, ArrowRight, BookOpen, Factory,
 
 export const metadata = createSeoMetadata({
   title: 'Mes Réalisations & Cas d’Usage Industriels',
-  description: 'Explorez mes projets réels et prototypes d’ingénierie et de développement : Suivi Pédagogique BTS, GMAO Pro, Supervision Modbus Relais F650 (Poste PSF), et Training Monitor (Sport/IoT).',
+  description: 'Découvrez Phoenix Flight, simulateur F-35A sur xcyclepro.com, les TP virtuels MEH LAB, mes applications pédagogiques, la GMAO et la supervision industrielle.',
   path: '/realisations',
 })
 
@@ -21,9 +21,90 @@ export default function RealisationsPage() {
           Projets Réalisés & Études de Cas
         </h1>
         <p className="text-slate-600 text-sm sm:text-base leading-relaxed">
-          Découvrez des exemples concrets de solutions logicielles et industrielles robustes intégrant l'acquisition de données, le suivi de production, la maintenance et les portails de gestion métier.
+          Découvrez mes réalisations en simulation 3D, laboratoires pédagogiques virtuels, acquisition de données, maintenance industrielle et applications de gestion.
         </p>
       </div>
+
+      <section id="phoenix-flight" aria-labelledby="phoenix-flight-title" className="glass-panel rounded-2xl p-6 md:p-8 space-y-8 bg-white">
+        <div className="flex flex-col md:flex-row justify-between items-start md:items-center border-b border-slate-200 pb-6 gap-4">
+          <div className="space-y-2">
+            <p className="text-sm font-semibold text-[#002FA7]">Simulation 3D et développement web</p>
+            <h2 id="phoenix-flight-title" className="text-xl sm:text-2xl font-bold text-slate-900 tracking-tight">
+              Phoenix Flight — Simulateur de vol F-35A
+            </h2>
+          </div>
+          <a
+            href="https://xcyclepro.com/"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center justify-center px-5 py-2.5 rounded-lg text-sm font-semibold text-white bg-[#002FA7] hover:bg-[#002FA7]/90 transition-colors"
+          >
+            Découvrir xcyclepro.com
+          </a>
+        </div>
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+          <div className="lg:col-span-5 space-y-4 text-sm text-slate-700 leading-relaxed">
+            <p>
+              Développement d'un simulateur de vol F-35A en 3D accessible dans le navigateur. Phoenix Flight associe un cockpit interactif, une carte de navigation et un environnement de 500 × 500 km pour pratiquer le pilotage en solo ou rejoindre d'autres pilotes en ligne.
+            </p>
+            <ul className="space-y-2 text-slate-600">
+              <li>• Décollage, vol libre et atterrissage avec guidage d'approche.</li>
+              <li>• Instruments de bord, vues cockpit et caméras extérieures.</li>
+              <li>• Missions avec météo et difficulté configurables.</li>
+              <li>• Territoires multijoueurs et échanges texte ou vocaux.</li>
+            </ul>
+            <p className="text-sm text-slate-500">Three.js · WebGL · TypeScript · Simulation en temps réel</p>
+          </div>
+          <figure className="lg:col-span-7 rounded-xl overflow-hidden border border-slate-200 bg-slate-50">
+            <img
+              src="/images/phoenix-flight-f35.webp"
+              alt="Capture de Phoenix Flight montrant le F-35A en vol, sa carte de navigation et les commandes du simulateur"
+              width={1600}
+              height={1000}
+              loading="lazy"
+              className="w-full h-auto"
+            />
+            <figcaption className="px-4 py-3 text-sm text-slate-600">Vue extérieure du F-35A et navigation dans Phoenix Flight.</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section id="meh-lab" aria-labelledby="meh-lab-title" className="glass-panel rounded-2xl p-6 md:p-8 space-y-8 bg-white">
+        <div className="border-b border-slate-200 pb-6 space-y-2">
+          <p className="text-sm font-semibold text-[#002FA7]">Éducation et formation technique</p>
+          <h2 id="meh-lab-title" className="text-xl sm:text-2xl font-bold text-slate-900 tracking-tight">
+            MEH LAB — TP virtuels d'électricité et d'instrumentation
+          </h2>
+        </div>
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+          <div className="lg:col-span-5 space-y-4 text-sm text-slate-700 leading-relaxed">
+            <p>
+              Conception d'un laboratoire pédagogique interactif regroupant 59 travaux pratiques. Les apprenants réalisent leurs câblages, règlent les appareils et observent les mesures calculées à partir du montage dans le navigateur.
+            </p>
+            <ul className="space-y-2 text-slate-600">
+              <li>• Circuits en courant alternatif et continu, montages triphasés et mesures de puissance.</li>
+              <li>• Instrumentation de température, pression, débit, niveau et qualité de l'eau.</li>
+              <li>• Bancs virtuels avec capteurs, multimètres, conditionneurs et acquisition API.</li>
+              <li>• Activités guidées, fiches PDF, corrigés formateur et carnet de mesures exportable en CSV.</li>
+            </ul>
+            <p className="text-sm text-slate-500">22 TP AC · 8 TP DC · 29 TP d'instrumentation</p>
+            <Link href="/contact?service=custom" className="inline-flex items-center font-semibold text-[#002FA7] hover:text-[#D95D39]">
+              Demander une démonstration de MEH LAB
+            </Link>
+          </div>
+          <figure className="lg:col-span-7 rounded-xl overflow-hidden border border-slate-200 bg-slate-50">
+            <img
+              src="/images/meh-lab-capteurs.jpg"
+              alt="Capture du laboratoire virtuel MEH LAB avec une sonde Pt100 trois fils, un conditionneur, un multimètre et une acquisition API câblés"
+              width={1561}
+              height={827}
+              loading="lazy"
+              className="w-full h-auto"
+            />
+            <figcaption className="px-4 py-3 text-sm text-slate-600">TP virtuel de mesure de température avec une Pt100 trois fils et une boucle 4–20 mA.</figcaption>
+          </figure>
+        </div>
+      </section>
 
       {/* CASE STUDY 1: SUIVI PEDAGOGIQUE */}
       <div className="glass-panel rounded-2xl p-6 md:p-8 space-y-8 bg-white">
@@ -299,14 +380,17 @@ export default function RealisationsPage() {
             <div className="glass-panel rounded-xl overflow-hidden p-2 space-y-2 group bg-slate-50 border border-slate-200/80">
               <div className="aspect-[16/10] bg-white rounded-lg overflow-hidden relative border border-slate-200/60">
                 <img
-                  src="/images/industrial_5ha_layout_map.png"
-                  alt="Plan 5ha - Postes Électriques PSF"
+                  src="/images/industrial_5ha_realistic.webp"
+                  alt="Vue aérienne illustrative d'une zone industrielle de cinq hectares avec postes électriques PSF"
+                  width={1586}
+                  height={992}
+                  loading="lazy"
                   className="w-full h-full object-cover group-hover:scale-[1.02] transition-transform duration-350"
                 />
               </div>
               <div className="px-1">
-                <h4 className="font-bold text-slate-800 text-[11px]">Plan de Zone — 5 Hectares (Postes PSF)</h4>
-                <p className="text-[9px] text-slate-500">Distribution géographique schématique locale avec implantation PSF.</p>
+                <h4 className="font-bold text-slate-800 text-[11px]">Zone Industrielle — Implantation des Postes PSF</h4>
+                <p className="text-[9px] text-slate-500">Vue aérienne illustrative d'une zone de cinq hectares et de ses postes électriques.</p>
               </div>
             </div>
 

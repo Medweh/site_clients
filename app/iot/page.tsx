@@ -99,11 +99,11 @@ export default function IotPage() {
               <div className="bg-slate-50 p-4 rounded-xl border border-slate-200/80 space-y-2.5 text-xs">
                 <span className="font-bold text-slate-900 block">Détails de l'intégration logicielle :</span>
                 <ul className="space-y-1.5 text-slate-600">
-                  <li>• **Appairage Bluetooth & ANT+** : Scanner sans fil et connexion instantanée de capteurs d'entraînement.</li>
-                  <li>• **Estimation de puissance** : Formules calibrées sur la courbe de résistance physique du home trainer.</li>
-                  <li>• **Calcul de charge (TSS/IF/Zones)** : Analyse de la fatigue accumulée et découpage en zones de puissance (Z1 à Z5) et Watts/kg.</li>
-                  <li>• **Coaching & Amélioration de Performance** : Conseils personnalisés en temps réel (cadence optimale, zones d'effort) pour une progression physique sur-mesure.</li>
-                  <li>• **Mode Simulation** : Console intégrée permettant de tester et valider le logiciel sans équipements physiques.</li>
+                  <li>• <strong>Appairage Bluetooth & ANT+</strong> : Scanner sans fil et connexion instantanée de capteurs d'entraînement.</li>
+                  <li>• <strong>Estimation de puissance</strong> : Formules calibrées sur la courbe de résistance physique du home trainer.</li>
+                  <li>• <strong>Calcul de charge (TSS/IF/Zones)</strong> : Analyse de la fatigue accumulée et découpage en zones de puissance (Z1 à Z5) et Watts/kg.</li>
+                  <li>• <strong>Coaching & Amélioration de Performance</strong> : Conseils personnalisés en temps réel (cadence optimale, zones d'effort) pour une progression physique sur-mesure.</li>
+                  <li>• <strong>Mode Simulation</strong> : Console intégrée permettant de tester et valider le logiciel sans équipements physiques.</li>
                 </ul>
               </div>
               <div className="flex flex-wrap gap-1.5">
@@ -119,12 +119,15 @@ export default function IotPage() {
               <div className="glass-panel rounded-xl overflow-hidden p-2 space-y-2 group bg-slate-50 border border-slate-200/80">
                 <div className="aspect-[21/9] bg-white rounded-lg overflow-hidden relative border border-slate-200/60">
                   <img
-                    src="/images/home_trainer_setup.png"
-                    alt="Configuration physique du Home Trainer connecté"
+                    src="/images/home_trainer_realistic.webp"
+                    alt="Illustration d'une installation de home trainer avec capteurs et ordinateur affichant Training Monitor"
+                    width={1817}
+                    height={866}
+                    loading="lazy"
                     className="w-full h-full object-cover group-hover:scale-[1.02] transition-transform duration-350"
                   />
                 </div>
-                <h4 className="font-bold text-slate-800 text-[11px] px-1 font-mono">Installation Physique & Capteurs Connectés</h4>
+                <h4 className="font-bold text-slate-800 text-[11px] px-1 font-mono">Exemple d'Installation & Capteurs Connectés</h4>
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">

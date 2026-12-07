@@ -69,7 +69,7 @@ export default function HotelPage() {
       <div className="glass-panel rounded-2xl p-6 md:p-8 max-w-4xl mx-auto space-y-6 mb-20 bg-white">
         <div className="flex items-center justify-between border-b border-slate-200 pb-4">
           <span className="text-sm font-bold text-slate-900 font-mono">calendrier_chambres_riad</span>
-          <span className="text-[10px] text-slate-400 font-mono">Aujourd'hui: 16 Juin 2026</span>
+          <span className="text-[10px] text-slate-400 font-mono">Exemple de planning</span>
         </div>
 
         <div className="space-y-3">

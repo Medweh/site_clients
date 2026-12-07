@@ -189,14 +189,17 @@ def read_sensors():
           <div className="glass-panel rounded-xl overflow-hidden space-y-3 p-3 group bg-white">
             <div className="aspect-[16/9] bg-slate-50 rounded-lg overflow-hidden relative border border-slate-200/60">
               <img
-                src="/images/industrial_5ha_layout_map.png"
-                alt="Plan de Zone — 5 Hectares (Postes PSF)"
+                src="/images/industrial_5ha_realistic.webp"
+                alt="Vue aérienne illustrative d'une zone industrielle de cinq hectares avec postes électriques PSF"
+                width={1586}
+                height={992}
+                loading="lazy"
                 className="w-full h-full object-cover group-hover:scale-[1.02] transition-transform duration-350"
               />
             </div>
             <div className="px-2 pb-1">
-              <h4 className="font-bold text-slate-900 text-sm">Plan de Zone — 5 Hectares (Postes PSF)</h4>
-              <p className="text-xs text-slate-600 mt-1 leading-relaxed">Cartographie schématique locale avec l'implantation des postes de distribution électrique PSF et des transformateurs.</p>
+              <h4 className="font-bold text-slate-900 text-sm">Zone Industrielle — Implantation des Postes PSF</h4>
+              <p className="text-xs text-slate-600 mt-1 leading-relaxed">Vue aérienne illustrative d'une zone de cinq hectares avec postes de distribution électrique PSF et transformateurs.</p>
             </div>
           </div>
 
