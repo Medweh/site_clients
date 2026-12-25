@@ -1,14 +1,19 @@
 'use client'
 
-import { useState, useEffect, Suspense } from 'react'
+import { useState, Suspense } from 'react'
 import { useSearchParams } from 'next/navigation'
-import { createClient } from '@/lib/supabase/client'
+import { serviceOptions, validateContact } from '@/lib/contact'
 import { Send, CheckCircle2, AlertTriangle, Loader2 } from 'lucide-react'
 
 // Wrap inside a inner component to use searchParams safely in Next.js static pages
 function FormContent() {
   const searchParams = useSearchParams()
-  const supabase = createClient()
+  const requestedService = searchParams.get('service') || ''
+  const initialService = serviceOptions.some(option => option.value === requestedService) ? requestedService : ''
+  return <ContactFormFields key={initialService} initialService={initialService} />
+}
+
+function ContactFormFields({ initialService }: { initialService: string }) {
 
   // Form State
   const [formData, setFormData] = useState({
@@ -17,7 +22,7 @@ function FormContent() {
     email: '',
     company: '',
     sector: '',
-    serviceType: '',
+    serviceType: initialService,
     budgetRange: '',
     message: '',
     preferredContact: 'email',
@@ -29,14 +34,7 @@ function FormContent() {
   const [status, setStatus] = useState<'idle' | 'success' | 'error'>('idle')
   const [errorMessage, setErrorMessage] = useState('')
   const [whatsappLink, setWhatsappLink] = useState('')
-
-  // Pre-fill serviceType from query parameter
-  useEffect(() => {
-    const serviceParam = searchParams.get('service')
-    if (serviceParam) {
-      setFormData((prev) => ({ ...prev, serviceType: serviceParam }))
-    }
-  }, [searchParams])
+  const [reference, setReference] = useState('')
 
   const handleInputChange = (
     e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>
@@ -54,21 +52,11 @@ function FormContent() {
     setLoading(true)
     setStatus('idle')
 
-    // Basic Validation
-    if (!formData.fullName.trim() || !formData.message.trim() || !formData.serviceType) {
+    const validation = validateContact(formData)
+    if (!validation.ok) {
       setStatus('error')
-      setErrorMessage('Veuillez remplir tous les champs obligatoires (*).')
+      setErrorMessage(validation.error)
       setLoading(false)
-      return
-    }
-
-    // Honeypot validation
-    if (formData.honeypot) {
-      // Spam detected, pretend success
-      setTimeout(() => {
-        setStatus('success')
-        setLoading(false)
-      }, 1000)
       return
     }
 
@@ -76,18 +64,19 @@ function FormContent() {
       const response = await fetch('/api/contact', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(formData),
+        body: JSON.stringify(validation.value),
       })
 
       const result = await response.json()
-      if (!response.ok || !result.success) {
+      if (!response.ok || !result.success || typeof result.reference !== 'string') {
         throw new Error(result.error || 'Erreur lors de l’envoi de la demande.')
       }
 
+      setReference(result.reference)
       // Generate WhatsApp pre-filled text
       const rawNumber = process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || '212679515074'
       const serviceLabel = serviceOptions.find(o => o.value === formData.serviceType)?.label || formData.serviceType
-      const waText = `Bonjour DigitalService,\nJe viens d'envoyer une demande de projet :\n\n• Nom : ${formData.fullName}\n• Email : ${formData.email || 'Non précisé'}\n• Téléphone : ${formData.phone || 'Non précisé'}\n• Service : ${serviceLabel}\n• Message : ${formData.message}`
+      const waText = `Bonjour DigitalService,\nMa demande de projet enregistrée porte la référence ${result.reference} :\n\n• Nom : ${formData.fullName}\n• Email : ${formData.email || 'Non précisé'}\n• Téléphone : ${formData.phone || 'Non précisé'}\n• Service : ${serviceLabel}\n• Message : ${formData.message}`
       setWhatsappLink(`https://wa.me/${rawNumber.replace(/\D/g, '')}?text=${encodeURIComponent(waText)}`)
 
       setStatus('success')
@@ -98,17 +87,17 @@ function FormContent() {
         email: '',
         company: '',
         sector: '',
-        serviceType: '',
+        serviceType: initialService,
         budgetRange: '',
         message: '',
         preferredContact: 'email',
         honeypot: '',
       })
-    } catch (err: any) {
+    } catch (err: unknown) {
       console.error('Error submitting form:', err)
       setStatus('error')
       setErrorMessage(
-        err.message || "Une erreur est survenue lors de l'envoi de votre demande. Veuillez réessayer."
+        err instanceof Error ? err.message : "Une erreur est survenue lors de l'envoi de votre demande. Veuillez nous contacter directement."
       )
     } finally {
       setLoading(false)
@@ -121,19 +110,6 @@ function FormContent() {
     '5 000 DH - 15 000 DH',
     '15 000 DH - 30 000 DH',
     'Plus de 30 000 DH',
-  ]
-
-  const serviceOptions = [
-    { value: 'web-app', label: 'Application Web Métier' },
-    { value: 'android-app', label: 'Application Mobile Android' },
-    { value: 'desktop-app', label: 'Application PC / Bureau' },
-    { value: 'website', label: 'Site Web Professionnel' },
-    { value: 'gmao', label: 'Solution GMAO / Maintenance' },
-    { value: 'supervision', label: 'Supervision Industrielle / Dashboard' },
-    { value: 'medical', label: 'Gestion de Cabinet Médical' },
-    { value: 'hotel', label: 'Gestion Hôtelière' },
-    { value: 'stock-prod', label: 'Gestion Production / Stock / Maintenance' },
-    { value: 'custom', label: 'Autre Application Métier sur mesure' },
   ]
 
   return (
@@ -150,6 +126,7 @@ function FormContent() {
           <p className="text-slate-600 max-w-md text-sm leading-relaxed">
             Merci pour votre intérêt. Votre demande a été enregistrée avec succès.
           </p>
+          <p className="text-xs text-slate-500 break-all">Référence : {reference}</p>
           <div className="flex flex-col sm:flex-row gap-3 mt-4 w-full justify-center">
             {whatsappLink && (
               <a
@@ -161,7 +138,7 @@ function FormContent() {
                 <svg className="h-4 w-4 mr-2" fill="currentColor" viewBox="0 0 24 24">
                   <path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946C.06 5.348 5.397.01 12.008.01c3.202.001 6.212 1.246 8.477 3.514 2.266 2.268 3.507 5.28 3.505 8.484-.004 6.657-5.34 11.997-11.953 11.997-2.005-.001-3.973-.502-5.724-1.455L0 24zm6.59-4.846c1.6.95 3.188 1.449 4.625 1.451 5.437.002 9.861-4.416 9.863-9.848.002-2.63-1.023-5.102-2.884-6.964a9.774 9.774 0 0 0-6.974-2.88C6.413 1.913 1.99 6.331 1.988 11.76c-.001 1.516.425 2.993 1.233 4.287L2.245 19.9l4.402-1.156L6.647 19.15z"/>
                 </svg>
-                Envoyer sur WhatsApp
+                Compléter sur WhatsApp
               </a>
             )}
             <button
@@ -179,7 +156,9 @@ function FormContent() {
           {status === 'error' && (
             <div className="flex items-start space-x-3 p-4 rounded-lg bg-rose-50 border border-rose-200 text-rose-800 text-sm">
               <AlertTriangle className="h-5 w-5 shrink-0 mt-0.5" />
-              <span>{errorMessage}</span>
+              <div><span>{errorMessage}</span>
+                <p className="mt-2">Contact direct : <a className="underline" href="mailto:med.essahafi@gmail.com">Email</a> · <a className="underline" href="https://wa.me/212679515074" target="_blank" rel="noopener noreferrer">WhatsApp</a></p>
+              </div>
             </div>
           )}
 
@@ -190,6 +169,8 @@ function FormContent() {
               type="text"
               id="honeypot"
               name="honeypot"
+              autoComplete="off"
+              tabIndex={-1}
               value={formData.honeypot}
               onChange={handleInputChange}
             />
@@ -216,12 +197,13 @@ function FormContent() {
             {/* Email */}
             <div className="space-y-2">
               <label htmlFor="email" className="block text-xs font-semibold uppercase tracking-wider text-slate-500">
-                Adresse Email
+                Adresse Email {formData.preferredContact === 'email' ? '*' : ''}
               </label>
               <input
                 type="email"
                 id="email"
                 name="email"
+                required={formData.preferredContact === 'email'}
                 value={formData.email}
                 onChange={handleInputChange}
                 placeholder="Ex: youssef@entreprise.com"
@@ -234,12 +216,13 @@ function FormContent() {
             {/* Phone */}
             <div className="space-y-2">
               <label htmlFor="phone" className="block text-xs font-semibold uppercase tracking-wider text-slate-500">
-                Numéro de Téléphone
+                Numéro de Téléphone {formData.preferredContact !== 'email' ? '*' : ''}
               </label>
               <input
                 type="tel"
                 id="phone"
                 name="phone"
+                required={formData.preferredContact !== 'email'}
                 value={formData.phone}
                 onChange={handleInputChange}
                 placeholder="Ex: +212 600 000 000"

@@ -1,129 +1,91 @@
 import { NextResponse } from 'next/server'
 import { createClient } from '@supabase/supabase-js'
 import nodemailer from 'nodemailer'
+import { submitContact } from '@/lib/contact'
 
-// Supabase backend client using env variables
-const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL || ''
-const supabaseKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY || ''
-const supabase = createClient(supabaseUrl, supabaseKey)
+function escapeHtml(value: string) {
+  return value.replace(/[&<>"']/g, char => ({
+    '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;',
+  }[char] || char))
+}
 
 export async function POST(request: Request) {
+  let body: unknown
   try {
-    const body = await request.json()
-    const {
-      fullName,
-      email,
-      phone,
-      company,
-      sector,
-      serviceType,
-      budgetRange,
-      message,
-      preferredContact,
-    } = body
+    body = await request.json()
+  } catch {
+    return NextResponse.json({ success: false, error: 'Demande invalide.' }, { status: 400 })
+  }
 
-    // 1. Insert into database
-    const { error: dbError } = await supabase.from('leads').insert({
-      full_name: fullName,
-      phone: phone || null,
-      email: email || null,
-      company: company || null,
-      sector: sector || null,
-      service_type: serviceType,
-      budget_range: budgetRange || null,
-      message: message,
-      preferred_contact: preferredContact,
-      status: 'new',
-    })
-
-    if (dbError) {
-      console.error('Database insertion error:', dbError)
-    }
-
-    // 2. Send email notification if SMTP credentials are set
-    const mailHost = process.env.EMAIL_HOST
-    const mailPort = process.env.EMAIL_PORT
-    const mailUser = process.env.EMAIL_USER
-    const mailPass = process.env.EMAIL_PASS
-    const mailTo = process.env.EMAIL_TO || 'essahafi1404@gmail.com'
-
-    if (mailHost && mailUser && mailPass) {
+  const result = await submitContact(body, {
+    persist: async (contact, reference) => {
+      const supabase = createClient(
+        process.env.NEXT_PUBLIC_SUPABASE_URL || '',
+        process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY || '',
+      )
+      // Do not request a SELECT: the public role can insert leads but cannot read them.
+      const { error } = await supabase.from('leads').insert({
+        id: reference,
+        full_name: contact.fullName,
+        phone: contact.phone || null,
+        email: contact.email || null,
+        company: contact.company || null,
+        sector: contact.sector || null,
+        service_type: contact.serviceType,
+        budget_range: contact.budgetRange || null,
+        message: contact.message,
+        preferred_contact: contact.preferredContact,
+        status: 'new',
+      })
+      if (error) throw error
+    },
+    notify: async (contact, reference) => {
+      const mailHost = process.env.EMAIL_HOST
+      const mailUser = process.env.EMAIL_USER
+      const mailPass = process.env.EMAIL_PASS
+      const mailTo = process.env.EMAIL_TO || 'essahafi1404@gmail.com'
+      if (!mailHost || !mailUser || !mailPass) return false
+      const port = Number(process.env.EMAIL_PORT || '465')
       const transporter = nodemailer.createTransport({
         host: mailHost,
-        port: parseInt(mailPort || '465'),
-        secure: mailPort === '465', // true for 465, false for other ports
-        auth: {
-          user: mailUser,
-          pass: mailPass,
-        },
+        port,
+        secure: port === 465,
+        auth: { user: mailUser, pass: mailPass },
+        connectionTimeout: 8000,
+        greetingTimeout: 5000,
+        socketTimeout: 8000,
       })
-
-      const htmlContent = `
-        <div style="font-family: sans-serif; max-width: 600px; margin: 0 auto; padding: 20px; border: 1px solid #e2e8f0; border-radius: 10px;">
-          <h2 style="color: #6366f1; border-bottom: 2px solid #6366f1; padding-bottom: 10px; margin-top: 0;">Nouvelle demande de projet - DigitalService</h2>
-          <p>Vous avez reçu un nouveau message depuis le formulaire de contact de votre portfolio.</p>
-          
-          <table style="width: 100%; border-collapse: collapse; margin-top: 20px;">
-            <tr>
-              <td style="padding: 8px 0; font-weight: bold; color: #4a5568; width: 150px;">Nom Complet :</td>
-              <td style="padding: 8px 0; color: #2d3748;">${fullName}</td>
-            </tr>
-            <tr>
-              <td style="padding: 8px 0; font-weight: bold; color: #4a5568;">Email :</td>
-              <td style="padding: 8px 0; color: #2d3748;">${email || 'Non renseigné'}</td>
-            </tr>
-            <tr>
-              <td style="padding: 8px 0; font-weight: bold; color: #4a5568;">Téléphone :</td>
-              <td style="padding: 8px 0; color: #2d3748;">${phone || 'Non renseigné'}</td>
-            </tr>
-            <tr>
-              <td style="padding: 8px 0; font-weight: bold; color: #4a5568;">Entreprise :</td>
-              <td style="padding: 8px 0; color: #2d3748;">${company || 'Non renseigné'} (${sector || 'Secteur non précisé'})</td>
-            </tr>
-            <tr>
-              <td style="padding: 8px 0; font-weight: bold; color: #4a5568;">Service demandé :</td>
-              <td style="padding: 8px 0; color: #2d3748; font-weight: 500;">${serviceType}</td>
-            </tr>
-            <tr>
-              <td style="padding: 8px 0; font-weight: bold; color: #4a5568;">Budget estimé :</td>
-              <td style="padding: 8px 0; color: #2d3748;">${budgetRange || 'Non spécifié'}</td>
-            </tr>
-            <tr>
-              <td style="padding: 8px 0; font-weight: bold; color: #4a5568;">Contact préféré :</td>
-              <td style="padding: 8px 0; color: #2d3748; text-transform: uppercase; font-size: 11px; font-weight: bold;">${preferredContact}</td>
-            </tr>
-          </table>
-
-          <div style="margin-top: 25px; padding: 15px; background-color: #f7fafc; border-left: 4px solid #6366f1; border-radius: 4px;">
-            <strong style="color: #4a5568; display: block; margin-bottom: 5px;">Message :</strong>
-            <p style="color: #2d3748; margin: 0; white-space: pre-wrap; font-size: 14px; line-height: 1.6;">${message}</p>
-          </div>
-
-          <div style="margin-top: 30px; text-align: center;">
-            <a href="https://wa.me/${(phone || '').replace(/\D/g, '')}" style="background-color: #25D366; color: white; padding: 10px 20px; text-decoration: none; border-radius: 5px; font-weight: bold; display: inline-block; font-size: 14px; margin-right: 10px;">Répondre sur WhatsApp</a>
-            <a href="mailto:${email}" style="background-color: #6366f1; color: white; padding: 10px 20px; text-decoration: none; border-radius: 5px; font-weight: bold; display: inline-block; font-size: 14px;">Répondre par Email</a>
-          </div>
-        </div>
-      `;
-
+      const details = [
+        ['Référence', reference],
+        ['Nom Complet', contact.fullName],
+        ['Email', contact.email],
+        ['Téléphone', contact.phone],
+        ['Entreprise', contact.company],
+        ['Secteur', contact.sector],
+        ['Service demandé', contact.serviceType],
+        ['Budget estimé', contact.budgetRange],
+        ['Contact préféré', contact.preferredContact],
+      ]
+      const rows = details.map(([label, value]) =>
+        `<tr><td style="padding:8px 0;font-weight:bold;color:#4a5568;width:150px">${escapeHtml(label)} :</td><td style="padding:8px 0;color:#2d3748">${escapeHtml(value || 'Non renseigné')}</td></tr>`
+      ).join('')
+      const replyLinks = [
+        contact.phone ? `<a href="https://wa.me/${contact.phone.replace(/\D/g, '')}" style="color:#25D366;font-weight:bold">Répondre sur WhatsApp</a>` : '',
+        contact.email ? `<a href="mailto:${escapeHtml(contact.email)}" style="color:#6366f1;font-weight:bold">Répondre par Email</a>` : '',
+      ].filter(Boolean).join(' &nbsp; ')
       await transporter.sendMail({
         from: `"DigitalService Alerts" <${mailUser}>`,
         to: mailTo,
-        subject: `[Nouveau Lead] ${fullName} - ${serviceType}`,
-        html: htmlContent,
-      });
-
-      console.log('Notification email sent successfully.')
-    } else {
-      console.warn('SMTP credentials are not fully configured in env. Local database save succeeded.')
-    }
-
-    return NextResponse.json({ success: true })
-  } catch (error: any) {
-    console.error('Error in contact API route:', error)
-    return NextResponse.json(
-      { success: false, error: error.message || 'Server error' },
-      { status: 500 }
-    )
-  }
+        subject: `[Nouveau Lead] ${contact.fullName.replace(/[\r\n]+/g, ' ')} - ${contact.serviceType}`,
+        html: `<div style="font-family:sans-serif;max-width:600px;margin:0 auto;padding:20px;border:1px solid #e2e8f0;border-radius:10px"><h2 style="color:#6366f1">Nouvelle demande de projet - DigitalService</h2><p>Une nouvelle demande a été enregistrée dans votre espace d'administration.</p><table style="width:100%;border-collapse:collapse">${rows}</table><div style="margin-top:25px;padding:15px;background-color:#f7fafc;border-left:4px solid #6366f1"><strong>Message :</strong><p style="white-space:pre-wrap">${escapeHtml(contact.message)}</p></div><div style="margin-top:30px;text-align:center">${replyLinks}</div></div>`,
+      })
+      return true
+    },
+    report: (stage, error) => {
+      // Keep request content and credentials out of logs and API errors.
+      const code = typeof error === 'object' && error && 'code' in error ? String(error.code) : 'unknown'
+      console.error(`Contact ${stage} failure: ${code}`)
+    },
+  })
+  return NextResponse.json(result.body, { status: result.status })
 }
