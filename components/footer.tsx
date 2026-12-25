@@ -1,4 +1,5 @@
 'use client'
+import { CONTACT_EMAIL } from '@/lib/contact'
 
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
@@ -53,9 +54,9 @@ export default function Footer() {
               Ingénieur électromécanique, docteur et développeur full-stack. Concepteur d'applications métiers, supervision industrielle et solutions de gestion sur-mesure.
             </p>
             <div className="flex flex-col space-y-2.5 pt-2 text-sm text-slate-600">
-              <a href="mailto:med.essahafi@gmail.com" className="flex items-center space-x-2.5 hover:text-[#002FA7] transition-colors">
+              <a href={`mailto:${CONTACT_EMAIL}`} className="flex items-center space-x-2.5 hover:text-[#002FA7] transition-colors">
                 <Mail className="h-4.5 w-4.5 text-[#002FA7]" />
-                <span>med.essahafi@gmail.com</span>
+                <span>{CONTACT_EMAIL}</span>
               </a>
               <div className="flex items-center space-x-2.5">
                 <MapPin className="h-4.5 w-4.5 text-[#D95D39]" />

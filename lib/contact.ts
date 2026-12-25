@@ -1,3 +1,5 @@
+export const CONTACT_EMAIL = 'essahafi1404@gmail.com'
+
 export const serviceOptions = [
   { value: 'web-app', label: 'Application Web Métier' },
   { value: 'android-app', label: 'Application Mobile Android' },

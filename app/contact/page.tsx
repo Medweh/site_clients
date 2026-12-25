@@ -1,3 +1,4 @@
+import { CONTACT_EMAIL } from '@/lib/contact'
 import ContactForm from '@/components/contact-form'
 import { createSeoMetadata } from '@/lib/seo'
 import { Mail, Clock, MessageSquareText, ShieldCheck } from 'lucide-react'
@@ -64,11 +65,11 @@ export default function ContactPage() {
               <h3 className="font-bold text-slate-900 text-sm">Canaux Directs</h3>
               <div className="space-y-3">
                 <a
-                  href="mailto:med.essahafi@gmail.com"
+                  href={`mailto:${CONTACT_EMAIL}`}
                   className="flex items-center space-x-3 text-xs text-slate-600 hover:text-[#002FA7] transition-colors"
                 >
                   <Mail className="h-4.5 w-4.5 text-[#002FA7]" />
-                  <span>med.essahafi@gmail.com</span>
+                  <span>{CONTACT_EMAIL}</span>
                 </a>
                 <a
                   href={whatsappUrl}

@@ -2,7 +2,7 @@
 
 import { useState, Suspense } from 'react'
 import { useSearchParams } from 'next/navigation'
-import { serviceOptions, validateContact } from '@/lib/contact'
+import { CONTACT_EMAIL, serviceOptions, validateContact } from '@/lib/contact'
 import { Send, CheckCircle2, AlertTriangle, Loader2 } from 'lucide-react'
 
 // Wrap inside a inner component to use searchParams safely in Next.js static pages
@@ -157,7 +157,7 @@ function ContactFormFields({ initialService }: { initialService: string }) {
             <div className="flex items-start space-x-3 p-4 rounded-lg bg-rose-50 border border-rose-200 text-rose-800 text-sm">
               <AlertTriangle className="h-5 w-5 shrink-0 mt-0.5" />
               <div><span>{errorMessage}</span>
-                <p className="mt-2">Contact direct : <a className="underline" href="mailto:med.essahafi@gmail.com">Email</a> · <a className="underline" href="https://wa.me/212679515074" target="_blank" rel="noopener noreferrer">WhatsApp</a></p>
+                <p className="mt-2">Contact direct : <a className="underline" href={`mailto:${CONTACT_EMAIL}`}>Email</a> · <a className="underline" href="https://wa.me/212679515074" target="_blank" rel="noopener noreferrer">WhatsApp</a></p>
               </div>
             </div>
           )}

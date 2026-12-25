@@ -1,7 +1,7 @@
 import { NextResponse } from 'next/server'
 import { createClient } from '@supabase/supabase-js'
 import nodemailer from 'nodemailer'
-import { submitContact } from '@/lib/contact'
+import { CONTACT_EMAIL, submitContact } from '@/lib/contact'
 
 function escapeHtml(value: string) {
   return value.replace(/[&<>"']/g, char => ({
@@ -43,7 +43,7 @@ export async function POST(request: Request) {
       const mailHost = process.env.EMAIL_HOST
       const mailUser = process.env.EMAIL_USER
       const mailPass = process.env.EMAIL_PASS
-      const mailTo = process.env.EMAIL_TO || 'essahafi1404@gmail.com'
+      const mailTo = CONTACT_EMAIL
       if (!mailHost || !mailUser || !mailPass) return false
       const port = Number(process.env.EMAIL_PORT || '465')
       const transporter = nodemailer.createTransport({
