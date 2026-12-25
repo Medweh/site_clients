@@ -43,7 +43,35 @@ export default function Home() {
       <div className="absolute top-[40%] right-[10%] w-[450px] h-[450px] rounded-full radial-glow-blue animate-pulse-slow pointer-events-none -z-10" />
 
       {/* 1. HERO SECTION */}
-      <section className="relative pt-12 pb-24 md:pt-20 md:pb-32 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+      <section className="relative pt-5 pb-24 md:pt-8 md:pb-32 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+        {/* Presentation video above the introductory text */}
+        <div className="mb-8 md:mb-12 glass-panel rounded-2xl p-2.5 max-w-4xl mx-auto shadow-2xl relative">
+          <div className="bg-white rounded-xl overflow-hidden flex flex-col border border-slate-200/60 relative">
+            {/* Header bar */}
+            <div className="h-8 sm:h-10 bg-slate-50 border-b border-slate-200 flex items-center px-4 justify-between">
+              <div className="flex space-x-2">
+                <span className="w-3 h-3 rounded-full bg-rose-500/80" />
+                <span className="w-3 h-3 rounded-full bg-amber-500/80" />
+                <span className="w-3 h-3 rounded-full bg-emerald-500/80" />
+              </div>
+              <div className="text-[10px] text-slate-500 font-mono tracking-wider">Supervision & Dashboard Métier v2.1</div>
+              <div className="w-10" />
+            </div>
+            {/* Demo Video Area */}
+            <div className="aspect-video bg-slate-950 relative flex items-center justify-center overflow-hidden">
+              <video
+                src="/lance.mp4"
+                autoPlay
+                loop
+                muted
+                playsInline
+                controls
+                className="w-full h-full object-contain"
+              />
+            </div>
+          </div>
+        </div>
+
         <div className="text-center space-y-6 max-w-4xl mx-auto">
           {/* Badge */}
           <div className="inline-flex items-center space-x-2 px-3 py-1.5 rounded-full bg-[#002FA7]/10 border border-[#002FA7]/20 text-[#002FA7] text-xs font-semibold tracking-wider uppercase">
@@ -91,33 +119,6 @@ export default function Home() {
           </div>
         </div>
 
-        {/* Floating Mockup Preview Card */}
-        <div className="mt-16 md:mt-20 glass-panel rounded-2xl p-2.5 max-w-5xl mx-auto shadow-2xl relative">
-          <div className="bg-white rounded-xl overflow-hidden aspect-[16/9] flex flex-col border border-slate-200/60 relative">
-            {/* Header bar */}
-            <div className="h-10 bg-slate-50 border-b border-slate-200 flex items-center px-4 justify-between">
-              <div className="flex space-x-2">
-                <span className="w-3 h-3 rounded-full bg-rose-500/80" />
-                <span className="w-3 h-3 rounded-full bg-amber-500/80" />
-                <span className="w-3 h-3 rounded-full bg-emerald-500/80" />
-              </div>
-              <div className="text-[10px] text-slate-500 font-mono tracking-wider">Supervision & Dashboard Métier v2.1</div>
-              <div className="w-10" />
-            </div>
-            {/* Demo Video Area */}
-            <div className="flex-1 bg-slate-950 relative flex items-center justify-center overflow-hidden">
-              <video
-                src="/lance.mp4"
-                autoPlay
-                loop
-                muted
-                playsInline
-                controls
-                className="w-full h-full object-cover md:object-contain"
-              />
-            </div>
-          </div>
-        </div>
       </section>
 
       {/* 2. THE PROBLEMS SECTION */}
