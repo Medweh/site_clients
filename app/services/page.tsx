@@ -1,3 +1,4 @@
+import Offers from '@/components/offers'
 import ServiceCard from '@/components/service-card'
 import { createSeoMetadata } from '@/lib/seo'
 import * as LucideIcons from 'lucide-react'
@@ -138,6 +139,8 @@ export default function ServicesPage() {
         </p>
       </div>
 
+      <Offers />
+      <h2 className="text-2xl font-bold mb-6">Catalogue des services digitaux</h2>
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
         {serviceCategories.map((service, idx) => (
           <ServiceCard

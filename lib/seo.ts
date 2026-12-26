@@ -12,6 +12,7 @@ export const PUBLIC_ROUTES = [
   '/iot',
   '/cabinet-medical',
   '/hotel',
+  '/riad',
   '/realisations',
   '/about',
   '/contact',

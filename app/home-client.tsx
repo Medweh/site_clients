@@ -1,5 +1,6 @@
 'use client'
 
+import Offers from '@/components/offers'
 import { useState } from 'react'
 import Link from 'next/link'
 import {
@@ -120,6 +121,8 @@ export default function Home() {
         </div>
 
       </section>
+
+      <Offers />
 
       {/* 2. THE PROBLEMS SECTION */}
       <section className="py-20 border-t border-slate-200/50 bg-[#F5F0E6]/30 px-4 sm:px-6 lg:px-8">

@@ -1,10 +1,11 @@
+import Offers from '@/components/offers'
 import Link from 'next/link'
 import { createSeoMetadata } from '@/lib/seo'
 import { Settings, CheckSquare, Wrench, BarChart3, AlertTriangle, Smartphone, ShieldCheck, ArrowRight, FileDown } from 'lucide-react'
 
 export const metadata = createSeoMetadata({
-  title: 'Maintenance 4.0 & Solution GMAO sur Mesure',
-  description: 'Logiciel GMAO et Maintenance 4.0 personnalisé au Maroc. Suivi d’équipements, interventions correctives, planning préventif, stocks de rechange et KPIs MTBF/MTTR.',
+  title: 'Logiciel GMAO 4.0 sur mesure au Maroc',
+  description: 'Planifiez la maintenance préventive, suivez les interventions et gérez les pièces de rechange. Découvrez un exemple de rapport GMAO pour votre site industriel.',
   path: '/gmao',
 })
 
@@ -55,13 +56,14 @@ export default function GMAOPage() {
           <span>Maintenance 4.0 & GMAO pour PME et ateliers</span>
         </div>
         <h1 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-gradient">
-          Maintenance 4.0 & GMAO sur Mesure
+          GMAO 4.0 pour la maintenance industrielle au Maroc
         </h1>
         <p className="text-slate-600 text-sm sm:text-base leading-relaxed">
           Oubliez les logiciels de maintenance lourds et inadaptés. Je conçois des solutions GMAO & Maintenance 4.0 légères, connectées et alignées avec votre réalité terrain.
         </p>
       </div>
 
+      <Offers focus="gmao" />
       {/* Features Grid */}
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mb-20">
         {gmaoFeatures.map((feat, idx) => (

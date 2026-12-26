@@ -1,10 +1,11 @@
+import Offers from '@/components/offers'
 import Link from 'next/link'
 import { createSeoMetadata } from '@/lib/seo'
 import { Bed, CalendarRange, Users2, CreditCard, Sparkles, Star, ArrowRight } from 'lucide-react'
 
 export const metadata = createSeoMetadata({
-  title: 'Logiciel de Gestion Hôtelière & Réservations',
-  description: 'Logiciel sur mesure pour hôtels et riads au Maroc. Suivi des chambres, grille graphique des réservations, facturation simplifiée et rapports d’occupation.',
+  title: 'Logiciel de gestion hôtelière au Maroc',
+  description: 'Logiciel de réception pour hôtels au Maroc. Gérez le planning des chambres, les arrivées, les départs et la facturation depuis une seule interface.',
   path: '/hotel',
 })
 
@@ -45,13 +46,15 @@ export default function HotelPage() {
           <span>Gestion de séjours et riads haut de gamme</span>
         </div>
         <h1 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-gradient">
-          Gestion Hôtelière Fluide & Moderne
+          Logiciel de réception et de gestion hôtelière au Maroc
         </h1>
         <p className="text-slate-600 text-sm sm:text-base leading-relaxed">
           Optimisez le taux d’occupation de votre établissement, réduisez le temps administratif et offrez une expérience haut de gamme à vos clients avec un outil adapté.
         </p>
       </div>
 
+      <Offers focus="hotel" />
+      <p className="text-center mb-10"><Link href="/riad" className="text-[#002FA7] font-semibold hover:underline">Vous gérez un riad ou une maison d’hôtes ? Voir le planning et la réservation directe →</Link></p>
       {/* Features Grid */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mb-20">
         {hotelFeatures.map((feat, idx) => (

@@ -8,6 +8,8 @@ export const serviceOptions = [
   { value: 'gmao', label: 'Solution GMAO / Maintenance' },
   { value: 'supervision', label: 'Supervision Industrielle / Dashboard' },
   { value: 'medical', label: 'Gestion de Cabinet Médical' },
+  { value: 'riad', label: 'Gestion de riad ou maison d’hôtes' },
+  { value: 'reservation', label: 'Site web et moteur de réservation directe' },
   { value: 'hotel', label: 'Gestion Hôtelière' },
   { value: 'stock-prod', label: 'Gestion Production / Stock / Maintenance' },
   { value: 'custom', label: 'Autre Application Métier sur mesure' },
