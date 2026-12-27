@@ -4,7 +4,7 @@ import { createSeoMetadata } from '@/lib/seo'
 
 const seo = createSeoMetadata({
   title: 'Correction automatique des copies d’examen au Maroc | Plume',
-  description: 'Plume, assistant de correction de copies manuscrites pour enseignants, écoles et universités au Maroc : reconnaissance OCR, barème, annotations rouges, validation et export PDF.',
+  description: 'Plume aide les enseignants, écoles et universités au Maroc à corriger des examens manuscrits : OCR, notation par barème, annotations PDF et validation.',
   path: '/correction-examens',
 })
 
@@ -14,8 +14,13 @@ export const metadata = {
     'correction automatique examens Maroc', 'correction copies manuscrites',
     'logiciel correction copies enseignants', 'correction assistée par IA', 'OCR manuscrit',
     'notation selon barème', 'logiciel évaluation scolaire', 'correction examen universitaire',
-    'logiciel pédagogique Maroc', 'تصحيح أوراق الامتحانات', 'التصحيح الآلي للامتحانات المغرب',
-    'handwritten exam grading Morocco',
+    'logiciel pédagogique Maroc', 'correcteur de copies par IA', 'correction de devoirs surveillés',
+    'numérisation de copies d’examens PDF', 'correction de réponses ouvertes', 'logiciel de notation scolaire Maroc',
+    'correction examens BTS', 'correction d’épreuves universitaires', 'assistant pédagogique enseignant',
+    'تصحيح أوراق الامتحانات', 'التصحيح الآلي للامتحانات المغرب', 'تصحيح الاختبارات بالذكاء الاصطناعي',
+    'تصحيح الفروض المدرسية', 'برنامج تصحيح أوراق الطلبة', 'قراءة الكتابة اليدوية OCR',
+    'حساب النقط حسب سلم التنقيط', 'رقمنة أوراق الامتحانات', 'برنامج مساعد للأساتذة',
+    'handwritten exam grading Morocco', 'AI assisted grading for teachers', 'exam paper marking software',
   ],
   openGraph: {
     ...seo.openGraph,
@@ -126,20 +131,58 @@ export default function CorrectionExamensPage() {
         </div>
       </section>
 
+      <section className="max-w-7xl mx-auto px-5 sm:px-8 pb-12">
+        <div className="bg-slate-50 border border-slate-200 rounded-2xl p-6 md:p-9">
+          <h2 className="text-3xl font-bold text-slate-900 mb-3">Quels types de copies peut-on préparer pour la correction assistée par IA ?</h2>
+          <p className="text-slate-600 mb-6 max-w-3xl">Le correcteur intelligent Plume repose sur un scan lisible et un barème de référence. Voici des situations de démonstration inventées à tester avant un déploiement dans un établissement.</p>
+          <div className="grid md:grid-cols-3 gap-4">
+            <article className="bg-white border border-slate-200 rounded-xl p-5">
+              <h3 className="font-bold text-[#002FA7] text-lg">Devoirs surveillés et contrôles scolaires</h3>
+              <p className="mt-2 text-sm leading-relaxed text-slate-600">Au collège ou au lycée, importez les copies papier numérisées en PDF. Vérifiez les calculs, les unités et les réponses courtes conformément aux consignes de l’enseignant.</p>
+            </article>
+            <article className="bg-white border border-slate-200 rounded-xl p-5">
+              <h3 className="font-bold text-[#002FA7] text-lg">Examens universitaires et réponses ouvertes</h3>
+              <p className="mt-2 text-sm leading-relaxed text-slate-600">À la faculté ou en école supérieure, utilisez la grille d’évaluation pour relire les propositions de points question par question. Les réponses complexes et les formules nécessitent une vérification humaine.</p>
+            </article>
+            <article className="bg-white border border-slate-200 rounded-xl p-5">
+              <h3 className="font-bold text-[#002FA7] text-lg">BTS et formation professionnelle</h3>
+              <p className="mt-2 text-sm leading-relaxed text-slate-600">Pour un devoir de mathématiques, de sciences ou de technologie, préparez des annotations et exportez le PDF corrigé ainsi que le tableau des notes en CSV après validation du formateur.</p>
+            </article>
+          </div>
+          <p className="mt-5 text-sm leading-relaxed text-slate-600">Le logiciel peut aussi relire les chiffres déjà inscrits en rouge sur une copie corrigée et calculer le total des points confirmés. Le modèle de reconnaissance d’écriture manuscrite (OCR et analyse visuelle) doit être évalué sur les langues, matières et types de documents envisagés.</p>
+        </div>
+      </section>
+
       <section className="max-w-4xl mx-auto px-5 sm:px-8 py-9">
         <h2 className="text-2xl font-bold mb-5">Questions fréquentes</h2>
         <div className="space-y-3">
           {[
             ['Plume remplace-t-il l’enseignant ?', 'Non. Plume est un outil d’aide à la correction. Le formateur examine et valide les notes ; aucune précision de reconnaissance manuscrite n’est garantie.'],
             ['Peut-on corriger des réponses manuscrites ?', 'Oui, une configuration avec un modèle visuel local permet de proposer des transcriptions et des points. Les écritures complexes et les réponses incertaines doivent être vérifiées.'],
+            ['Comment numériser et corriger des copies d’examens PDF ?', 'Scannez les feuilles ou importez les PDF de vos évaluations écrites. Définissez les questions et le barème, vérifiez les annotations et les notes proposées, puis exportez un PDF corrigé et un relevé CSV.'],
+            ['Peut-on utiliser Plume dans une école privée ou une université au Maroc ?', 'Une démonstration sur des documents fictifs permet de vérifier l’adéquation aux contrôles scolaires et examens universitaires. La configuration technique, les langues, le volume de copies et le processus de validation sont à convenir avant un usage réel.'],
             ['Les données sont-elles synchronisées entre appareils ?', 'La version actuelle conserve les copies sur l’appareil utilisé. L’application Windows, la version Android de test et la version web ne synchronisent pas leurs copies. Les fonctions IA nécessitent une configuration compatible.'],
             ['Comment tester la solution dans notre établissement ?', 'Demandez une démonstration sur des documents inventés. Nous définirons ensemble le périmètre, la configuration locale et les exigences de protection des données avant toute utilisation de copies réelles.'],
           ].map(([question, answer]) => (
             <details key={question} className="bg-white border border-slate-200 rounded-xl p-4"><summary className="font-semibold cursor-pointer">{question}</summary><p className="text-sm mt-3 leading-relaxed text-slate-600">{answer}</p></details>
           ))}
         </div>
-        <p lang="ar" dir="rtl" className="mt-7 text-slate-700 bg-slate-50 rounded-xl border border-slate-200 p-4">بلوم: برنامج مساعد لتصحيح أوراق الامتحانات المكتوبة بخط اليد، واقتراح النقط وفق سلم التنقيط، مع مراجعة الأستاذ قبل اعتماد النتائج. موجه للمدارس والجامعات ومراكز التكوين بالمغرب.</p>
-        <p lang="en" className="mt-3 text-sm text-slate-600">Plume helps educators in Morocco review handwritten exam papers, apply a grading rubric and export teacher-validated results.</p>
+        <section lang="ar" dir="rtl" className="mt-8 text-slate-700 bg-white rounded-2xl border border-slate-200 p-6 leading-relaxed">
+          <h2 className="text-2xl font-bold text-[#002FA7]">برنامج مساعد لتصحيح أوراق الامتحانات في المغرب</h2>
+          <p className="mt-3">بلوم (Plume) حل رقمي لمساعدة الأساتذة والمدرسين على تصحيح الفروض المدرسية والاختبارات والامتحانات الجامعية. يعتمد على رقمنة أوراق الامتحانات، والمساعدة في قراءة الإجابات المكتوبة بخط اليد، واقتراح النقط وفق سلم التنقيط.</p>
+          <ul className="mt-4 list-disc pr-5 space-y-2 text-sm">
+            <li>استيراد أوراق الطلاب الممسوحة ضوئياً أو ملفات PDF ومراجعة الإجابات.</li>
+            <li>التصحيح بمساعدة الذكاء الاصطناعي مع نموذج محلي متوافق، وتحديد الإجابات التي تتطلب مراجعة.</li>
+            <li>حساب مجموع النقط بعد اعتماد الأستاذ لها، وتصدير الأوراق المصححة والنتائج بصيغة PDF وCSV.</li>
+          </ul>
+          <p className="mt-4 text-sm">موجه للمدارس الخاصة والثانويات والجامعات ومراكز التكوين المهني بالمغرب. يجب اختبار دقة قراءة الكتابة اليدوية حسب اللغة والمادة قبل اعتماد الأداة؛ الأستاذ هو المسؤول عن المصادقة النهائية على النقط.</p>
+          <Link href={requestLink} className="mt-5 inline-flex rounded-xl bg-[#002FA7] px-5 py-3 font-semibold text-white hover:bg-[#1E40AF]">طلب عرض توضيحي للبرنامج</Link>
+          <p className="mt-2 text-xs text-slate-500">يرجى عدم إرسال أوراق امتحانات حقيقية أو بيانات شخصية للطلاب عبر استمارة الاتصال.</p>
+        </section>
+        <section lang="en" className="mt-5 text-sm text-slate-600">
+          <h2 className="font-bold text-lg text-slate-900">AI-assisted exam paper grading for educators in Morocco</h2>
+          <p className="mt-2">Plume helps teachers, schools and university staff digitise handwritten exam papers, review suggested scores against a grading rubric, and export annotated PDFs and teacher-validated results. Handwriting accuracy depends on the configured vision model and must be evaluated before institutional use.</p>
+        </section>
       </section>
 
       <section className="max-w-7xl mx-auto px-5 sm:px-8">
