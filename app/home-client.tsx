@@ -3,6 +3,7 @@
 import Offers from '@/components/offers'
 import { useState } from 'react'
 import Link from 'next/link'
+import Image from 'next/image'
 import {
   Code,
   Laptop,
@@ -120,6 +121,22 @@ export default function Home() {
           </div>
         </div>
 
+      </section>
+
+      <section className="max-w-7xl mx-auto px-5 sm:px-8 mb-12">
+        <div className="rounded-2xl border border-slate-200 bg-white p-6 md:p-8 grid md:grid-cols-2 gap-6 items-center">
+          <div>
+            <p className="text-xs font-bold uppercase tracking-widest text-[#0F766E]">Nouveau · Éducation</p>
+            <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-2">Plume, correction assistée des copies d’examen</h2>
+            <p className="text-slate-600 mt-3">Numérisez, appliquez votre barème et préparez des copies annotées. Pour les enseignants, écoles, universités et centres de formation au Maroc.</p>
+            <Link href="/correction-examens" className="inline-flex mt-5 text-[#002FA7] font-bold hover:underline">Découvrir la solution et demander une démonstration →</Link>
+          </div>
+          <figure className="overflow-hidden rounded-xl">
+            {/* Native image is lazy-loaded after the existing video. */}
+            <Image src="/images/plume/enseignant-correction.webp" width={1120} height={747} sizes="(max-width: 767px) 100vw, 50vw" alt="Illustration fictive d’une copie d’examen corrigée sur ordinateur" className="w-full h-auto" />
+            <figcaption className="text-xs text-slate-500 mt-2">Illustration fictive de démonstration.</figcaption>
+          </figure>
+        </div>
       </section>
 
       <Offers />

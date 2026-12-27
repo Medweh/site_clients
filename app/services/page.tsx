@@ -12,6 +12,14 @@ export const metadata = createSeoMetadata({
 export default function ServicesPage() {
   const serviceCategories = [
     {
+      title: 'Plume – Correction assistée des examens',
+      description: 'Assistant de correction des copies manuscrites pour les enseignants, écoles, universités et centres de formation : barème, propositions de notes et annotations.',
+      benefits: ['Numérisation des copies', 'Reconnaissance manuscrite avec modèle configuré', 'Validation par le formateur', 'Export PDF et CSV'],
+      iconName: 'CheckSquare' as const,
+      serviceType: 'correction-examens',
+      linkHref: '/correction-examens',
+    },
+    {
       title: 'Application Web Métier',
       description: 'Développement d’applications web SaaS accessibles par navigateur pour centraliser vos processus, gérer vos clients et stocker vos bases de données en toute sécurité.',
       benefits: [

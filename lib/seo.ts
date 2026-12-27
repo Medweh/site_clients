@@ -13,6 +13,7 @@ export const PUBLIC_ROUTES = [
   '/cabinet-medical',
   '/hotel',
   '/riad',
+  '/correction-examens',
   '/realisations',
   '/about',
   '/contact',

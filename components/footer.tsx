@@ -25,6 +25,7 @@ export default function Footer() {
   const solutions = [
     { name: 'Cabinet Médical', href: '/cabinet-medical' },
     { name: 'Gestion Hôtelière', href: '/hotel' },
+    { name: 'Correction d’examens', href: '/correction-examens' },
     { name: 'Supervision Modbus', href: '/solutions-industrielles' },
     { name: 'IoT Sport / Santé', href: '/iot' },
     { name: 'Gestion Stocks & Maintenance', href: '/gmao' },

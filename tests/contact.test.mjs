@@ -92,3 +92,11 @@ test('accepts phone-only and WhatsApp-only, trims whitespace', () => {
   }
   assert.ok(serviceOptions.some(o => o.value === 'gmao'))
 })
+
+test('accepts a Plume demonstration request via the shared service option', async () => {
+  assert.ok(serviceOptions.some(o => o.value === 'correction-examens'))
+  const {deps, calls} = mocks()
+  const result = await submitContact({...valid, serviceType: 'correction-examens'}, deps)
+  assert.equal(result.status, 200)
+  assert.equal(calls[0][1].serviceType, 'correction-examens')
+})
