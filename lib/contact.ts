@@ -11,6 +11,7 @@ export const serviceOptions = [
   { value: 'riad', label: 'Gestion de riad ou maison d’hôtes' },
   { value: 'reservation', label: 'Site web et moteur de réservation directe' },
   { value: 'hotel', label: 'Gestion Hôtelière' },
+  { value: 'correction-examens', label: 'Plume – Correction d’examens' },
   { value: 'stock-prod', label: 'Gestion Production / Stock / Maintenance' },
   { value: 'custom', label: 'Autre Application Métier sur mesure' },
 ]

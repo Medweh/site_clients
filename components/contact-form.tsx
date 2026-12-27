@@ -339,14 +339,18 @@ function ContactFormFields({ initialService }: { initialService: string }) {
             <label htmlFor="message" className="block text-xs font-semibold uppercase tracking-wider text-slate-500">
               Description de votre projet *
             </label>
+            {formData.serviceType === 'correction-examens' && (
+              <p className="text-sm text-slate-600" id="plume-privacy-notice">Décrivez uniquement vos besoins. Ne transmettez pas de copies d’examens ni de données personnelles d’élèves ou d’étudiants.</p>
+            )}
             <textarea
+              aria-describedby={formData.serviceType === 'correction-examens' ? 'plume-privacy-notice' : undefined}
               id="message"
               name="message"
               rows={4}
               value={formData.message}
               onChange={handleInputChange}
               required
-              placeholder="Décrivez votre besoin métier, vos objectifs et vos contraintes techniques..."
+              placeholder={formData.serviceType === 'correction-examens' ? "Type d’établissement, matières, volume estimé de copies, équipement disponible…" : "Décrivez votre besoin métier, vos objectifs et vos contraintes techniques..."}
               className="w-full bg-slate-50 border border-slate-200 focus:border-[#002FA7] focus:ring-1 focus:ring-[#002FA7]/20 rounded-lg px-4 py-3 text-sm text-slate-900 placeholder-slate-400 outline-none transition-all duration-200 resize-y"
             />
           </div>

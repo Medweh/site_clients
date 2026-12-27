@@ -35,6 +35,7 @@ export default function Navbar() {
     { name: 'IoT', href: '/iot', icon: Cpu },
     { name: 'Cabinet Médical', href: '/cabinet-medical', icon: Activity },
     { name: 'Hôtel', href: '/hotel', icon: User },
+    { name: 'Correction d’examens', href: '/correction-examens', icon: CheckSquare },
     { name: 'Réalisations', href: '/realisations', icon: Code2 },
     { name: 'À propos', href: '/about', icon: User },
   ]
@@ -66,7 +67,7 @@ export default function Navbar() {
           </Link>
 
           {/* Desktop Nav */}
-          <nav className="hidden lg:flex items-center space-x-1">
+          <nav className="hidden xl:flex items-center space-x-0.5">
             {navigation.map((item) => {
               const isActive = pathname === item.href
               return (
@@ -74,7 +75,7 @@ export default function Navbar() {
                   key={item.name}
                   href={item.href}
                   className={cn(
-                    'px-4 py-2 rounded-lg text-sm font-medium transition-all duration-200 relative',
+                    'px-2 py-2 rounded-lg text-xs font-medium transition-all duration-200 relative whitespace-nowrap',
                     isActive
                       ? 'text-[#002FA7] bg-[#002FA7]/5'
                       : 'text-slate-600 hover:text-[#002FA7] hover:bg-[#002FA7]/5'
@@ -87,7 +88,7 @@ export default function Navbar() {
           </nav>
 
           {/* Action Button */}
-          <div className="hidden lg:block">
+          <div className="hidden xl:block">
             <Link
               href="/contact"
               className="inline-flex items-center justify-center px-5 py-2.5 rounded-lg text-sm font-semibold text-white bg-gradient-to-r from-[#002FA7] to-[#1E40AF] hover:from-[#1E40AF] hover:to-[#002FA7] transition-all duration-200 hover:scale-[1.02] shadow-lg shadow-[#002FA7]/10 hover:shadow-[#002FA7]/20"
@@ -97,12 +98,12 @@ export default function Navbar() {
           </div>
 
           {/* Mobile menu button */}
-          <div className="flex lg:hidden">
+          <div className="flex xl:hidden">
             <button
               onClick={() => setIsOpen(!isOpen)}
               type="button"
               className="inline-flex items-center justify-center p-2 rounded-lg text-slate-500 hover:text-[#002FA7] hover:bg-[#002FA7]/5 focus:outline-none transition-colors"
-              aria-expanded="false"
+              aria-expanded={isOpen}
             >
               <span className="sr-only">Open main menu</span>
               {isOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
@@ -114,7 +115,7 @@ export default function Navbar() {
       {/* Mobile menu */}
       <div
         className={cn(
-          'lg:hidden fixed inset-x-0 top-[73px] bottom-0 z-40 bg-[#FAF8F5] border-t border-slate-200 px-4 pt-4 pb-6 transition-all duration-300 ease-in-out',
+          'xl:hidden overflow-y-auto fixed inset-x-0 top-[73px] bottom-0 z-40 bg-[#FAF8F5] border-t border-slate-200 px-4 pt-4 pb-6 transition-all duration-300 ease-in-out',
           isOpen
             ? 'opacity-100 translate-y-0 pointer-events-auto'
             : 'opacity-0 -translate-y-4 pointer-events-none'
